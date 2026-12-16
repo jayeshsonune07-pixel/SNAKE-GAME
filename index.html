@@ -1,0 +1,1544 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MY FRIENDS | Snake Arcade</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        linear-gradient(rgba(238, 241, 244, 0.82), rgba(238, 241, 244, 0.82)),
+        url("./background.jpg") center 32% / cover fixed no-repeat;
+    color: #18212b;
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    padding: 28px 12px;
+}
+
+.container {
+    max-width: 520px;
+    margin: auto;
+}
+
+header {
+    text-align: center;
+    margin: 4px 0 20px;
+}
+
+.logo {
+    color: #1d5f45;
+    font-size: clamp(26px, 6vw, 36px);
+    letter-spacing: 1px;
+    font-weight: 750;
+}
+
+.subtitle {
+    color: #7a8793;
+    margin-top: 7px;
+    font-size: 11px;
+    letter-spacing: 2.2px;
+    font-weight: 700;
+}
+
+.panel {
+    background: #ffffff;
+    border: 1px solid #dde3e8;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 14px;
+    box-shadow: 0 7px 24px rgba(38, 55, 72, 0.08);
+}
+
+h2 {
+    color: #20312a;
+    font-size: 19px;
+    margin-bottom: 14px;
+    font-weight: 750;
+}
+
+label {
+    display: block;
+    color: #66747f;
+    text-align: left;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    background: #f8fafb;
+    border: 1px solid #ccd5dc;
+    border-radius: 8px;
+    color: #18212b;
+    font-size: 16px;
+    outline: none;
+    margin-bottom: 12px;
+}
+
+input:focus {
+    border-color: #4f8068;
+    box-shadow: 0 0 0 3px rgba(79, 128, 104, 0.10);
+}
+
+button {
+    padding: 12px 15px;
+    border: none;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:active {
+    transform: translateY(1px);
+}
+
+.primary {
+    width: 100%;
+    background: #2e7453;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(46, 116, 83, 0.16);
+}
+
+.secondary {
+    background: #ffffff;
+    border: 1px solid #ccd5dc;
+    color: #34434f;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.welcome {
+    color: #66747f;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.player-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.stat {
+    background: #f8fafb;
+    border: 1px solid #dde3e8;
+    border-radius: 12px;
+    padding: 15px 8px;
+    text-align: center;
+}
+
+.stat small {
+    display: block;
+    color: #7a8793;
+    margin-bottom: 7px;
+}
+
+.stat strong {
+    color: #2e7453;
+    font-size: 25px;
+}
+
+.leaderboard-row {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr) 80px;
+    gap: 8px;
+    align-items: start;
+    padding: 13px 5px;
+    border-bottom: 1px solid #edf0f2;
+}
+
+.player-details {
+    min-width: 0;
+}
+
+.social-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.social-button {
+    padding: 6px 8px;
+    background: #f8fafb;
+    border: 1px solid #d5dde3;
+    border-radius: 7px;
+    color: #66747f;
+    font-size: 12px;
+}
+
+.social-button.liked {
+    color: #9f3b55;
+    border-color: #dda6b3;
+    background: #fff1f4;
+}
+
+.comments-panel {
+    margin-top: 9px;
+    padding: 9px;
+    background: #f8fafb;
+    border: 1px solid #dde4e8;
+    border-radius: 8px;
+}
+
+.comment-list {
+    max-height: 130px;
+    overflow-y: auto;
+}
+
+.comment-item {
+    padding: 6px 0;
+    border-bottom: 1px solid #e5eaed;
+    color: #54636f;
+    font-size: 12px;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.comment-item:last-child {
+    border-bottom: none;
+}
+
+.comment-item strong {
+    color: #2e7453;
+}
+
+.comment-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px;
+    margin-top: 7px;
+}
+
+.comment-form input {
+    margin: 0;
+    padding: 8px;
+    font-size: 12px;
+}
+
+    .comment-form button {
+    padding: 8px;
+    background: #2e7453;
+    color: #ffffff;
+}
+
+.leaderboard-row:last-child {
+    border-bottom: none;
+}
+
+.rank {
+    font-weight: bold;
+    color: #2e7453;
+}
+
+.player-name {
+    overflow-wrap: anywhere;
+    text-align: left;
+}
+
+.player-score {
+    text-align: right;
+    color: #2e7453;
+    font-weight: bold;
+}
+
+.you {
+    background: #eef6f1;
+    border-radius: 7px;
+}
+
+ .board-wrap {
+    position: relative;
+    width: 100%;
+    background: #07130e;
+    border: 2px solid #48c978;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow:
+        inset 0 0 28px rgba(0, 0, 0, 0.42),
+        0 12px 28px rgba(0, 0, 0, 0.28);
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    image-rendering: auto;
+    filter: saturate(1.12) contrast(1.04);
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 13px;
+    padding: 20px;
+    background: #050b0dee;
+}
+
+.overlay h2 {
+   color: #fff4bd;
+   font-size: clamp(21px, 5vw, 29px);
+   line-height: 1.3;
+   text-shadow: 0 3px 14px rgba(0, 0, 0, 0.95), 0 0 18px rgba(255, 226, 145, 0.28);
+}
+
+.overlay p {
+    line-height: 1.6;
+    color: #d0d9e6;
+}
+
+.stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin: 12px 0;
+}
+
+.stats-row .stat {
+    padding: 10px 4px;
+}
+
+.stats-row .stat strong {
+    font-size: 21px;
+}
+
+.game-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.game-buttons button {
+    padding: 11px 4px;
+    background: #192a40;
+    color: white;
+    border: 1px solid #354b64;
+    font-size: 12px;
+}
+
+.message {
+    color: #a5b7cc;
+    font-size: 13px;
+    margin-top: 12px;
+    min-height: 20px;
+    line-height: 1.5;
+}
+
+.mobile-controls {
+    display: grid;
+    grid-template-columns: repeat(3, 55px);
+    justify-content: center;
+    gap: 7px;
+    margin-top: 15px;
+    touch-action: manipulation;
+}
+
+.mobile-controls button {
+    padding: 12px 5px;
+    background: #192a40;
+    border: 1px solid #354b64;
+    color: #5effa1;
+    font-size: 20px;
+}
+
+.empty {
+    visibility: hidden;
+}
+
+.note {
+    color: #8497ae;
+    font-size: 12px;
+    line-height: 1.6;
+    text-align: center;
+    margin: 14px 0;
+}
+
+@media (max-width: 360px) {
+    .panel {
+        padding: 14px;
+    }
+
+    .leaderboard-row {
+        grid-template-columns: 38px minmax(0, 1fr) 65px;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+    <h1 class="logo">🐍 MY FRIENDS</h1>
+    <p class="subtitle">SNAKE ARCADE CHALLENGE</p>
+</header>
+
+<!-- HOME PAGE -->
+<section id="homePage">
+
+    <div class="panel">
+        <h2>👋 Welcome, Player!</h2>
+        <p class="welcome">
+            Enter your nickname, challenge your friends,
+            beat your own record and climb the leaderboard!
+        </p>
+
+        <label for="nicknameInput">YOUR NICKNAME</label>
+        <input id="nicknameInput"
+               type="text"
+               maxlength="16"
+               placeholder="Enter nickname..."
+               autocomplete="nickname">
+
+        <button class="primary" id="enterBtn">
+            🎮 ENTER GAME
+        </button>
+        <p class="message" id="loginMessage" role="status"></p>
+    </div>
+
+    <div class="player-stats">
+        <div class="stat">
+            <small>YOUR BEST SCORE</small>
+            <strong id="homeBest">0</strong>
+        </div>
+        <div class="stat">
+            <small>PLAYERS ON THIS BROWSER</small>
+            <strong id="playerCount">0</strong>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h2>🏆 Leaderboard — Top 10</h2>
+        <div id="leaderboard"></div>
+        <p class="note">
+            Ranking is based on each player's highest score.
+        </p>
+        <button class="secondary" id="refreshBtn" style="width:100%">
+            ↻ REFRESH RANKING
+        </button>
+    </div>
+
+</section>
+
+<!-- GAME PAGE -->
+<section id="gamePage" class="hidden">
+
+    <div class="panel">
+        <h2 id="playerHeading">🎮 Player</h2>
+
+        <div class="stats-row">
+            <div class="stat">
+                <small>SCORE</small>
+                <strong id="score">0</strong>
+            </div>
+            <div class="stat">
+                <small>PERSONAL BEST</small>
+                <strong id="personalBest">0</strong>
+            </div>
+            <div class="stat">
+                <small>LEVEL</small>
+                <strong id="level">1</strong>
+            </div>
+        </div>
+
+        <div class="board-wrap">
+            <canvas id="board" width="400" height="400"></canvas>
+
+            <div class="overlay" id="overlay">
+                <h2 id="overlayTitle">🐍 Ready?</h2>
+                <p id="overlayText">Let's beat your highest score!</p>
+                <button class="primary" id="startBtn">▶ START GAME</button>
+            </div>
+        </div>
+
+        <div class="game-buttons">
+            <button id="pauseBtn">⏸ PAUSE</button>
+            <button id="soundBtn">🔊 SOUND ON</button>
+            <button id="restartBtn">↻ RESTART</button>
+        </div>
+
+        <p class="message" id="gameMessage" role="status">
+            Eat the food. Avoid walls and yourself!
+        </p>
+
+        <div class="mobile-controls">
+            <button class="empty" tabindex="-1">•</button>
+            <button data-dir="up" aria-label="Up">⬆️</button>
+            <button class="empty" tabindex="-1">•</button>
+            <button data-dir="left" aria-label="Left">⬅️</button>
+            <button data-dir="down" aria-label="Down">⬇️</button>
+            <button data-dir="right" aria-label="Right">➡️</button>
+        </div>
+
+        <p class="note">
+            Use arrow keys or WASD to move. Press SPACE to pause.
+        </p>
+
+        <button class="secondary" id="homeBtn" style="width:100%">
+            🏠 BACK TO HOME & RANKING
+        </button>
+    </div>
+
+</section>
+
+</div>
+
+<script>
+"use strict";
+
+// -------------------- STORAGE --------------------
+
+const STORAGE_KEY = "myFriendsPlayers_v2";
+const CURRENT_KEY = "myFriendsCurrentPlayer_v2";
+
+function loadPlayers() {
+    try {
+        const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+        return data && typeof data === "object" && !Array.isArray(data)
+            ? data : {};
+    } catch (error) {
+        return {};
+    }
+}
+
+function savePlayers() {
+    try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(players));
+    } catch (error) {
+        alert("Browser storage is unavailable. Scores may not be saved.");
+    }
+}
+
+let players = loadPlayers();
+let currentPlayer = "";
+
+try {
+    currentPlayer = localStorage.getItem(CURRENT_KEY) || "";
+} catch (error) {
+    currentPlayer = "";
+}
+
+// -------------------- HOME PAGE --------------------
+
+const homePage = document.getElementById("homePage");
+const gamePage = document.getElementById("gamePage");
+const nicknameInput = document.getElementById("nicknameInput");
+const enterBtn = document.getElementById("enterBtn");
+const loginMessage = document.getElementById("loginMessage");
+
+function getPlayerKey(name) {
+    return name.trim().toLowerCase();
+}
+
+function ensurePlayer(name) {
+    const key = getPlayerKey(name);
+
+    if (!players[key]) {
+        players[key] = {
+            nickname: name.trim(),
+            best: 0,
+            likes: [],
+            comments: []
+        };
+    }
+
+    // Keep the most recently entered display capitalization.
+    players[key].nickname = name.trim();
+
+    if (!Number.isFinite(players[key].best)) {
+        players[key].best = 0;
+    }
+
+    if (!Array.isArray(players[key].likes)) players[key].likes = [];
+    if (!Array.isArray(players[key].comments)) players[key].comments = [];
+
+    return key;
+}
+
+function sortedPlayers() {
+    return Object.values(players).sort((a, b) => {
+        return (b.best || 0) - (a.best || 0) ||
+            a.nickname.localeCompare(b.nickname);
+    });
+}
+
+function togglePlayerLike(playerKey) {
+    if (!currentPlayer) {
+        loginMessage.textContent = "⚠️ Like ya comment karne se pehle nickname enter karo!";
+        nicknameInput.focus();
+        return;
+    }
+
+    const player = players[playerKey];
+    if (!player) return;
+
+    if (!Array.isArray(player.likes)) player.likes = [];
+
+    const voterKey = getPlayerKey(currentPlayer);
+    const likeIndex = player.likes.indexOf(voterKey);
+
+    if (likeIndex >= 0) {
+        player.likes.splice(likeIndex, 1);
+    } else {
+        player.likes.push(voterKey);
+    }
+
+    savePlayers();
+    renderLeaderboard();
+}
+
+function addPlayerComment(playerKey, input) {
+    const text = input.value.trim();
+
+    if (!currentPlayer) {
+        loginMessage.textContent = "⚠️ Comment karne se pehle nickname enter karo!";
+        nicknameInput.focus();
+        return;
+    }
+
+    if (!text) {
+        input.focus();
+        return;
+    }
+
+    const player = players[playerKey];
+    if (!player) return;
+
+    if (!Array.isArray(player.comments)) player.comments = [];
+
+    player.comments.push({
+        by: getPlayerKey(currentPlayer),
+        name: currentPlayer,
+        text: text.slice(0, 100),
+        time: Date.now()
+    });
+
+    player.comments = player.comments.slice(-50);
+    savePlayers();
+    renderLeaderboard();
+}
+
+function renderLeaderboard() {
+    const leaderboard = document.getElementById("leaderboard");
+    const ranking = sortedPlayers();
+
+    document.getElementById("playerCount").textContent = ranking.length;
+
+    const me = players[getPlayerKey(currentPlayer)];
+    document.getElementById("homeBest").textContent =
+        me ? me.best : 0;
+
+    if (ranking.length === 0) {
+        leaderboard.innerHTML =
+            '<p class="note">No players yet. Enter a nickname and play first!</p>';
+        return;
+    }
+
+    leaderboard.replaceChildren();
+
+    ranking.slice(0, 10).forEach((player, index) => {
+        const playerKey = getPlayerKey(player.nickname);
+        ensurePlayer(player.nickname);
+
+        if (!Array.isArray(player.likes)) player.likes = [];
+        if (!Array.isArray(player.comments)) player.comments = [];
+
+        const row = document.createElement("div");
+        row.className = "leaderboard-row";
+
+        if (currentPlayer && playerKey === getPlayerKey(currentPlayer)) {
+            row.classList.add("you");
+        }
+
+        const rank = document.createElement("span");
+        rank.className = "rank";
+        rank.textContent = ["🥇", "🥈", "🥉"][index] || "#" + (index + 1);
+
+        const details = document.createElement("div");
+        details.className = "player-details";
+
+        const name = document.createElement("div");
+        name.className = "player-name";
+        name.textContent = player.nickname;
+
+        if (currentPlayer && playerKey === getPlayerKey(currentPlayer)) {
+            name.textContent += " (YOU)";
+        }
+
+        const actions = document.createElement("div");
+        actions.className = "social-actions";
+
+        const likeButton = document.createElement("button");
+        likeButton.type = "button";
+        likeButton.className = "social-button";
+
+        const voterKey = getPlayerKey(currentPlayer);
+        if (voterKey && player.likes.includes(voterKey)) {
+            likeButton.classList.add("liked");
+        }
+
+        likeButton.textContent = "❤️ " + player.likes.length;
+        likeButton.addEventListener("click", () => togglePlayerLike(playerKey));
+
+        const commentButton = document.createElement("button");
+        commentButton.type = "button";
+        commentButton.className = "social-button";
+        commentButton.textContent = "💬 " + player.comments.length;
+
+        const commentsPanel = document.createElement("div");
+        commentsPanel.className = "comments-panel hidden";
+
+        const commentList = document.createElement("div");
+        commentList.className = "comment-list";
+
+        if (player.comments.length === 0) {
+            const empty = document.createElement("p");
+            empty.className = "note";
+            empty.textContent = "Abhi koi comment nahi hai.";
+            commentList.appendChild(empty);
+        } else {
+            player.comments.forEach(comment => {
+                const item = document.createElement("div");
+                item.className = "comment-item";
+
+                const author = document.createElement("strong");
+                author.textContent = (comment.name || comment.by || "Player") + " · ";
+
+                const text = document.createElement("span");
+                text.textContent = comment.text || "";
+
+                item.append(author, text);
+                commentList.appendChild(item);
+            });
+        }
+
+        const form = document.createElement("form");
+        form.className = "comment-form";
+
+        const input = document.createElement("input");
+        input.type = "text";
+        input.maxLength = 100;
+        input.placeholder = "Comment likho...";
+
+        const sendButton = document.createElement("button");
+        sendButton.type = "submit";
+        sendButton.textContent = "POST";
+
+        form.append(input, sendButton);
+        form.addEventListener("submit", event => {
+            event.preventDefault();
+            addPlayerComment(playerKey, input);
+        });
+
+        commentButton.addEventListener("click", () => {
+            commentsPanel.classList.toggle("hidden");
+        });
+
+        commentsPanel.append(commentList, form);
+        actions.append(likeButton, commentButton);
+        details.append(name, actions, commentsPanel);
+
+        const score = document.createElement("span");
+        score.className = "player-score";
+        score.textContent = player.best || 0;
+
+        row.append(rank, details, score);
+        leaderboard.appendChild(row);
+    });
+}
+
+function showHome() {
+    homePage.classList.remove("hidden");
+    gamePage.classList.add("hidden");
+    renderLeaderboard();
+}
+
+function showGame() {
+    homePage.classList.add("hidden");
+    gamePage.classList.remove("hidden");
+
+    document.getElementById("playerHeading").textContent =
+        "🎮 " + currentPlayer;
+
+    updateStats();
+    draw();
+}
+
+function enterGame() {
+    const name = nicknameInput.value.trim();
+
+    if (!name) {
+        loginMessage.textContent = "⚠️ Please enter your nickname first!";
+        nicknameInput.focus();
+        return;
+    }
+
+    if (name.length > 16) {
+        loginMessage.textContent = "Nickname must be 16 characters or less.";
+        return;
+    }
+
+    currentPlayer = name;
+    ensurePlayer(name);
+    savePlayers();
+
+    try {
+        localStorage.setItem(CURRENT_KEY, currentPlayer);
+    } catch (error) {
+        // Game remains usable without persistent storage.
+    }
+
+    loginMessage.textContent = "";
+    showGame();
+    startGame();
+}
+
+enterBtn.addEventListener("click", enterGame);
+
+nicknameInput.addEventListener("keydown", function(event) {
+    if (event.key === "Enter") enterGame();
+});
+
+document.getElementById("refreshBtn").addEventListener("click", function() {
+    players = loadPlayers();
+    renderLeaderboard();
+});
+
+document.getElementById("homeBtn").addEventListener("click", function() {
+    if (animationId !== null) {
+        cancelAnimationFrame(animationId);
+        animationId = null;
+    }
+
+    running = false;
+    paused = false;
+    showHome();
+});
+
+// -------------------- GAME ENGINE --------------------
+
+const canvas = document.getElementById("board");
+const ctx = canvas.getContext("2d");
+
+const TILE = 20;
+const CELLS = canvas.width / TILE;
+
+const scoreEl = document.getElementById("score");
+const bestEl = document.getElementById("personalBest");
+const levelEl = document.getElementById("level");
+
+const overlay = document.getElementById("overlay");
+const overlayTitle = document.getElementById("overlayTitle");
+const overlayText = document.getElementById("overlayText");
+
+const startBtn = document.getElementById("startBtn");
+const pauseBtn = document.getElementById("pauseBtn");
+const soundBtn = document.getElementById("soundBtn");
+const restartBtn = document.getElementById("restartBtn");
+const gameMessage = document.getElementById("gameMessage");
+
+let snake = [];
+let food = { x: 10, y: 10 };
+let gifts = [];
+let regularPointsSinceGift = 0;
+
+let direction = { x: 1, y: 0 };
+let nextDirection = { x: 1, y: 0 };
+
+let score = 0;
+let level = 1;
+
+let running = false;
+let paused = false;
+let gameEnded = true;
+let soundEnabled = true;
+
+let animationId = null;
+let lastMoveTime = 0;
+let audioContext = null;
+
+function currentBest() {
+    const player = players[getPlayerKey(currentPlayer)];
+    return player ? player.best || 0 : 0;
+}
+
+function updateStats() {
+    scoreEl.textContent = score;
+    bestEl.textContent = currentBest();
+    levelEl.textContent = level;
+    document.getElementById("homeBest").textContent = currentBest();
+}
+
+function playSound(frequency, duration = 0.1, type = "sine") {
+    if (!soundEnabled) return;
+
+    try {
+        const AudioClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioClass) return;
+
+        if (!audioContext) audioContext = new AudioClass();
+
+        if (audioContext.state === "suspended") audioContext.resume();
+
+        const oscillator = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+
+        oscillator.type = type;
+        oscillator.frequency.setValueAtTime(frequency, audioContext.currentTime);
+
+        gain.gain.setValueAtTime(0.08, audioContext.currentTime);
+        gain.gain.exponentialRampToValueAtTime(
+            0.001, audioContext.currentTime + duration
+        );
+
+        oscillator.connect(gain);
+        gain.connect(audioContext.destination);
+
+        oscillator.start();
+        oscillator.stop(audioContext.currentTime + duration);
+    } catch (error) {
+        console.log("Sound unavailable");
+    }
+}
+
+// Funny electronic "FAAAAA" sound effect
+function playFunnySound() {
+    if (!soundEnabled) return;
+
+    try {
+        const AudioClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioClass) return;
+
+        if (!audioContext) audioContext = new AudioClass();
+
+        if (audioContext.state === "suspended") audioContext.resume();
+
+        const now = audioContext.currentTime;
+        const oscillator = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+
+        oscillator.type = "sawtooth";
+        oscillator.frequency.setValueAtTime(650, now);
+        oscillator.frequency.exponentialRampToValueAtTime(170, now + 0.85);
+
+        gain.gain.setValueAtTime(0.1, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.9);
+
+        oscillator.connect(gain);
+        gain.connect(audioContext.destination);
+
+        oscillator.start(now);
+        oscillator.stop(now + 0.9);
+    } catch (error) {
+        console.log("Funny sound unavailable");
+    }
+}
+
+function placeFood() {
+    let attempts = 0;
+
+    do {
+        food = {
+            x: Math.floor(Math.random() * CELLS),
+            y: Math.floor(Math.random() * CELLS)
+        };
+
+        attempts++;
+        if (attempts > 1000) return;
+    } while (
+        snake.some(part => part.x === food.x && part.y === food.y) ||
+        gifts.some(gift => gift.x === food.x && gift.y === food.y)
+    );
+}
+
+function placeGift() {
+    let attempts = 0;
+    let position;
+
+    do {
+        position = {
+            x: Math.floor(Math.random() * CELLS),
+            y: Math.floor(Math.random() * CELLS)
+        };
+        attempts++;
+    } while (
+        attempts < 1000 &&
+        (snake.some(part => part.x === position.x && part.y === position.y) ||
+            (food.x === position.x && food.y === position.y) ||
+            gifts.some(gift => gift.x === position.x && gift.y === position.y))
+    );
+
+    if (attempts < 1000) {
+        gifts.push({
+            ...position,
+            expiresAt: performance.now() + 4000
+        });
+        return true;
+    }
+
+    return false;
+}
+
+function drawGrid() {
+    const grass = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+    grass.addColorStop(0, "#173a26");
+    grass.addColorStop(0.5, "#102d1d");
+    grass.addColorStop(1, "#092016");
+    ctx.fillStyle = grass;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.strokeStyle = "rgba(173, 218, 174, 0.09)";
+    ctx.lineWidth = 0.7;
+
+    for (let i = 0; i <= CELLS; i++) {
+        ctx.beginPath();
+        ctx.moveTo(i * TILE, 0);
+        ctx.lineTo(i * TILE, canvas.height);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(0, i * TILE);
+        ctx.lineTo(canvas.width, i * TILE);
+        ctx.stroke();
+    }
+
+    // Small natural texture marks keep the board from looking like a flat grid.
+    ctx.fillStyle = "rgba(180, 220, 170, 0.08)";
+    for (let y = 5; y < CELLS; y += 4) {
+        for (let x = (y % 8) === 5 ? 3 : 1; x < CELLS; x += 7) {
+            ctx.fillRect(x * TILE + 5, y * TILE + 8, 2, 4);
+        }
+    }
+}
+
+function drawFood() {
+    const cx = food.x * TILE + TILE / 2;
+    const cy = food.y * TILE + TILE / 2;
+    const pulse = 1 + Math.sin(performance.now() / 180) * 0.04;
+
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.scale(pulse, pulse);
+
+    ctx.fillStyle = "rgba(0, 0, 0, 0.28)";
+    ctx.beginPath();
+    ctx.ellipse(1, 8, 7, 3, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    const apple = ctx.createRadialGradient(-3, -4, 1, 0, 0, 9);
+    apple.addColorStop(0, "#ffb0a7");
+    apple.addColorStop(0.25, "#ff5a67");
+    apple.addColorStop(1, "#a71827");
+
+    ctx.fillStyle = apple;
+    ctx.beginPath();
+    ctx.arc(-4, 1, 6.2, 0, Math.PI * 2);
+    ctx.arc(4, 1, 6.2, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = "#75401f";
+    ctx.fillRect(-1, -8, 2, 5);
+    ctx.rotate(-0.45);
+    ctx.fillStyle = "#68bd52";
+    ctx.beginPath();
+    ctx.ellipse(5, -7, 5, 2.2, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+}
+
+function drawGifts() {
+    gifts.forEach((gift, index) => {
+        const x = gift.x * TILE + TILE / 2;
+        const y = gift.y * TILE + TILE / 2;
+        const bob = Math.sin(performance.now() / 170 + index) * 1.2;
+
+        ctx.save();
+        ctx.translate(x, y + bob);
+
+        ctx.fillStyle = "rgba(0, 0, 0, 0.35)";
+        ctx.beginPath();
+        ctx.ellipse(1, 8, 8, 3, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#e7b94f";
+        ctx.fillRect(-7, -5, 14, 12);
+        ctx.fillStyle = "#c98f32";
+        ctx.fillRect(-8, -7, 16, 4);
+        ctx.fillStyle = "#fff0b0";
+        ctx.fillRect(-1.5, -7, 3, 14);
+        ctx.fillRect(-8, -2, 16, 3);
+
+        ctx.strokeStyle = "#fff0b0";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(-2, -8, 3, Math.PI, 0);
+        ctx.arc(2, -8, 3, Math.PI, 0);
+        ctx.stroke();
+        ctx.restore();
+    });
+}
+
+function expireGifts(timestamp) {
+    const activeGifts = gifts.filter(gift => gift.expiresAt > timestamp);
+    const expired = activeGifts.length !== gifts.length;
+
+    if (expired) {
+        gifts = activeGifts;
+        gameMessage.textContent = "The bonus gift disappeared.";
+        draw();
+    }
+
+    return expired;
+}
+
+function drawSnake() {
+    // Draw from tail to head so the layered body and shadow look natural.
+    for (let index = snake.length - 1; index >= 0; index--) {
+        const part = snake[index];
+        const cx = part.x * TILE + TILE / 2;
+        const cy = part.y * TILE + TILE / 2;
+        const isHead = index === 0;
+        const taper = isHead ? 8.7 : Math.max(5.5, 8.4 - index * 0.035);
+
+        ctx.save();
+        ctx.translate(cx + 1.5, cy + 2);
+
+        ctx.fillStyle = "rgba(0, 0, 0, 0.34)";
+        ctx.beginPath();
+        ctx.ellipse(0, 3, taper, taper * 0.72, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.translate(-1.5, -2);
+
+        const bodyGradient = ctx.createRadialGradient(-3, -4, 1, 0, 0, taper);
+        if (isHead) {
+            bodyGradient.addColorStop(0, "#e1ffc5");
+            bodyGradient.addColorStop(0.35, "#72de70");
+            bodyGradient.addColorStop(1, "#218b45");
+        } else {
+            const shade = (snake.length - index) % 2 === 0 ? 0.15 : 0;
+            bodyGradient.addColorStop(0, "#91ef76");
+            bodyGradient.addColorStop(0.55, shade ? "#45bc55" : "#38a94e");
+            bodyGradient.addColorStop(1, "#176c38");
+        }
+
+        ctx.fillStyle = bodyGradient;
+        ctx.beginPath();
+        ctx.arc(0, 0, taper, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = "rgba(12, 74, 39, 0.55)";
+        ctx.lineWidth = 0.8;
+        ctx.beginPath();
+        ctx.arc(0, 0, taper - 2.2, 0.15, Math.PI - 0.15);
+        ctx.stroke();
+
+        if (!isHead) {
+            ctx.fillStyle = "rgba(210, 255, 180, 0.22)";
+            ctx.beginPath();
+            ctx.arc(-2.5, -3.2, 1.4, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        ctx.restore();
+    }
+
+    const head = snake[0];
+    if (!head) return;
+
+    const hx = head.x * TILE + TILE / 2;
+    const hy = head.y * TILE + TILE / 2;
+
+    ctx.save();
+    ctx.translate(hx, hy);
+
+    let eyeSide = { x: 0, y: 0 };
+    if (direction.x !== 0) {
+        eyeSide = { x: direction.x * 3.8, y: 0 };
+    } else {
+        eyeSide = { x: 0, y: direction.y * 3.8 };
+    }
+
+    ctx.fillStyle = "#10150f";
+    if (direction.x !== 0) {
+        ctx.beginPath(); ctx.arc(direction.x * 3.7, -3.5, 1.45, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(direction.x * 3.7, 3.5, 1.45, 0, Math.PI * 2); ctx.fill();
+    } else {
+        ctx.beginPath(); ctx.arc(-3.5, direction.y * 3.7, 1.45, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(3.5, direction.y * 3.7, 1.45, 0, Math.PI * 2); ctx.fill();
+    }
+
+    ctx.fillStyle = "#0d5a29";
+    ctx.beginPath();
+    ctx.moveTo(direction.x * 5.8 + eyeSide.x * 0.15, direction.y * 5.8 + eyeSide.y * 0.15);
+    ctx.strokeStyle = "#ff6b78";
+    ctx.lineWidth = 1.2;
+    ctx.lineTo(direction.x * 11 + direction.y * 1.5, direction.y * 11 + direction.x * 1.5);
+    ctx.lineTo(direction.x * 13, direction.y * 13);
+    ctx.stroke();
+
+    ctx.restore();
+}
+
+function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    drawGrid();
+    drawFood();
+    drawGifts();
+    drawSnake();
+}
+
+function startGame() {
+    if (!currentPlayer) {
+        showHome();
+        return;
+    }
+
+    if (animationId !== null) {
+        cancelAnimationFrame(animationId);
+        animationId = null;
+    }
+
+    snake = [
+        { x: 10, y: 10 },
+        { x: 9, y: 10 },
+        { x: 8, y: 10 }
+    ];
+
+    direction = { x: 1, y: 0 };
+    nextDirection = { x: 1, y: 0 };
+
+    score = 0;
+    level = 1;
+    gifts = [];
+    regularPointsSinceGift = 0;
+
+    running = true;
+    paused = false;
+    gameEnded = false;
+    lastMoveTime = 0;
+
+    placeFood();
+    updateStats();
+    draw();
+
+    overlay.classList.add("hidden");
+    pauseBtn.textContent = "⏸ PAUSE";
+    startBtn.textContent = "▶ START GAME";
+    gameMessage.textContent = "Let's go! Eat the food!";
+
+    playSound(600, 0.12, "triangle");
+    animationId = requestAnimationFrame(gameLoop);
+}
+
+function finishGame(won = false) {
+    if (gameEnded) return;
+
+    running = false;
+    paused = false;
+    gameEnded = true;
+
+    if (animationId !== null) {
+        cancelAnimationFrame(animationId);
+        animationId = null;
+    }
+
+    // Save this player's highest score
+    const key = getPlayerKey(currentPlayer);
+    const player = players[key];
+
+    if (player && score > player.best) {
+        player.best = score;
+        savePlayers();
+    }
+
+    updateStats();
+    renderLeaderboard();
+
+    overlay.classList.remove("hidden");
+
+    if (won) {
+        overlayTitle.textContent = "🏆 YOU WIN!";
+        overlayText.textContent = "Amazing! Final score: " + score;
+        gameMessage.textContent = "You conquered the arena!";
+        playSound(880, 0.3, "triangle");
+    } else {
+        overlayTitle.textContent = "🐍 YOU ARE THE REAL SNAKE";
+        overlayText.textContent =
+            "😂 GAME OVER! Your score: " + score;
+        gameMessage.textContent = "FAAAAA! 😂 GAME OVER!";
+        playFunnySound();
+    }
+
+    startBtn.textContent = "↻ PLAY AGAIN";
+    pauseBtn.textContent = "⏸ PAUSE";
+}
+
+function setDirection(dx, dy) {
+    if (!running || paused || gameEnded) return;
+
+    if (dx === -direction.x && dy === -direction.y) return;
+
+    nextDirection = { x: dx, y: dy };
+}
+
+function update() {
+    direction = { ...nextDirection };
+
+    const head = {
+        x: snake[0].x + direction.x,
+        y: snake[0].y + direction.y
+    };
+
+    if (
+        head.x < 0 || head.x >= CELLS ||
+        head.y < 0 || head.y >= CELLS
+    ) {
+        finishGame();
+        return;
+    }
+
+    const eating = head.x === food.x && head.y === food.y;
+    const giftIndex = gifts.findIndex(gift =>
+        gift.x === head.x && gift.y === head.y
+    );
+    const eatingGift = giftIndex >= 0;
+    const body = eating || eatingGift ? snake : snake.slice(0, -1);
+
+    if (body.some(part => part.x === head.x && part.y === head.y)) {
+        finishGame();
+        return;
+    }
+
+    snake.unshift(head);
+
+    if (eating || eatingGift) {
+        if (eating) {
+            score += 10;
+            regularPointsSinceGift += 10;
+        }
+
+        if (eatingGift) {
+            const bonus = Math.floor(Math.random() * 81) + 20;
+            score += bonus;
+            gifts.splice(giftIndex, 1);
+            gameMessage.textContent = "🎁 Gift opened! +" + bonus + " bonus points!";
+            playSound(980, 0.18, "triangle");
+        }
+
+        level = Math.floor(score / 50) + 1;
+
+        let giftAppeared = false;
+        if (regularPointsSinceGift >= 50 && gifts.length === 0) {
+            giftAppeared = placeGift();
+            if (giftAppeared) regularPointsSinceGift -= 50;
+        }
+
+        const player = players[getPlayerKey(currentPlayer)];
+
+        if (player && score > player.best) {
+            player.best = score;
+            savePlayers();
+        }
+
+        updateStats();
+        if (eating) playSound(750, 0.08);
+
+        if (eating) placeFood();
+
+        if (snake.length >= CELLS * CELLS) {
+            finishGame(true);
+            return;
+        }
+
+        if (!eatingGift) {
+            gameMessage.textContent = giftAppeared
+                ? "🎁 A bonus gift appeared! Collect it for 20–100 points."
+                : "Great! Keep going! 🔥";
+        }
+    } else {
+        snake.pop();
+    }
+
+    draw();
+}
+
+function gameLoop(timestamp) {
+    if (!running || paused || gameEnded) {
+        animationId = null;
+        return;
+    }
+
+    expireGifts(timestamp);
+
+    const interval = Math.max(65, 150 - (level - 1) * 10);
+
+    if (timestamp - lastMoveTime >= interval) {
+        lastMoveTime = timestamp;
+        update();
+    }
+
+    if (running && !paused && !gameEnded) {
+        animationId = requestAnimationFrame(gameLoop);
+    } else {
+        animationId = null;
+    }
+}
+
+function togglePause() {
+    if (gameEnded) {
+        gameMessage.textContent = "Press START GAME to play!";
+        return;
+    }
+
+    if (paused) {
+        paused = false;
+        running = true;
+        lastMoveTime = 0;
+
+        overlay.classList.add("hidden");
+        pauseBtn.textContent = "⏸ PAUSE";
+        gameMessage.textContent = "Game resumed!";
+
+        animationId = requestAnimationFrame(gameLoop);
+    } else {
+        paused = true;
+        running = false;
+
+        if (animationId !== null) {
+            cancelAnimationFrame(animationId);
+            animationId = null;
+        }
+
+        overlay.classList.remove("hidden");
+        overlayTitle.textContent = "⏸ GAME PAUSED";
+        overlayText.textContent = "Take a break, then continue!";
+        startBtn.textContent = "▶ RESUME GAME";
+        pauseBtn.textContent = "▶ RESUME";
+        gameMessage.textContent = "Game paused.";
+    }
+}
+
+// -------------------- BUTTONS --------------------
+
+startBtn.addEventListener("click", function() {
+    if (paused && !gameEnded) {
+        togglePause();
+    } else {
+        startGame();
+    }
+});
+
+restartBtn.addEventListener("click", startGame);
+pauseBtn.addEventListener("click", togglePause);
+
+soundBtn.addEventListener("click", function() {
+    soundEnabled = !soundEnabled;
+
+    soundBtn.textContent = soundEnabled
+        ? "🔊 SOUND ON"
+        : "🔇 SOUND OFF";
+
+    if (soundEnabled) playSound(500, 0.1);
+});
+
+// -------------------- CONTROLS --------------------
+
+document.addEventListener("keydown", function(event) {
+    const key = event.key.toLowerCase();
+    const target = event.target;
+
+    // Keep normal text editing and shortcuts available while a nickname is entered.
+    if (target instanceof HTMLInputElement ||
+        target instanceof HTMLTextAreaElement ||
+        target.isContentEditable) {
+        return;
+    }
+
+    if ([
+        "arrowup", "arrowdown", "arrowleft",
+        "arrowright", "w", "a", "s", "d", " "
+    ].includes(key)) {
+        event.preventDefault();
+    }
+
+    switch (key) {
+        case "arrowup":
+        case "w":
+            setDirection(0, -1);
+            break;
+        case "arrowdown":
+        case "s":
+            setDirection(0, 1);
+            break;
+        case "arrowleft":
+        case "a":
+            setDirection(-1, 0);
+            break;
+        case "arrowright":
+        case "d":
+            setDirection(1, 0);
+            break;
+        case " ":
+            if (!gameEnded) togglePause();
+            break;
+    }
+});
+
+document.querySelectorAll("[data-dir]").forEach(button => {
+    button.addEventListener("click", function() {
+        const directions = {
+            up: [0, -1],
+            down: [0, 1],
+            left: [-1, 0],
+            right: [1, 0]
+        };
+
+        const pair = directions[button.dataset.dir];
+        setDirection(pair[0], pair[1]);
+    });
+});
+
+// -------------------- INITIALIZE --------------------
+
+const savedName = players[getPlayerKey(currentPlayer)];
+
+if (savedName) {
+    nicknameInput.value = savedName.nickname;
+}
+
+snake = [
+    { x: 10, y: 10 },
+    { x: 9, y: 10 },
+    { x: 8, y: 10 }
+];
+
+placeFood();
+draw();
+updateStats();
+renderLeaderboard();
+showHome();
+</script>
+</body>
+</html>
